@@ -24,7 +24,7 @@ Before editing README files, load `references/readme-contract.md`. It is the nor
 5. Add GitHub-safe right-aligned language switch links to both files.
 6. Convert all important indexes and evidence tables to clickable relative Markdown links.
 7. Fix Markdown rendering hazards, especially unsupported operator-name math macros.
-8. Run the final checks in `references/readme-contract.md` before saying the README work is complete.
+8. Run the language-balance gate and final checks in `references/readme-contract.md` before saying the README work is complete.
 
 ## Non-Negotiables
 
@@ -35,6 +35,7 @@ Before editing README files, load `references/readme-contract.md`. It is the nor
 - A GitHub index is incomplete if paths appear only as code text and not as clickable relative links.
 - A figure package is incomplete if it does not tell collaborators which PNG/PDF/SVG files exist, which are tracked, which are ignored, and how to interpret risky curves.
 - Public README files must not expose local absolute paths, provider/vendor names, assistant-brand names, or app-specific environment details unless the repository is explicitly about that integration; use relative links and generic placeholders.
+- Chinese `README_zh.md` may use bilingual technical terms, filenames, and commands, but must not contain long English-only paragraphs or English-only table rows. English `README.md` must not contain long Chinese body text unless explicitly requested.
 
 ## Validation Commands
 
@@ -48,6 +49,7 @@ $badMath = 'operator' + 'name|' + 'The following macros' + ' are not allowed'
 rg -n $badMath (git ls-files '*README*.md')
 $publicLeak = 'C:' + '\\\\Users|\\.' + 'co' + 'dex|Cla' + 'ude|Anth' + 'ropic|Chat' + 'GPT|Open' + 'AI|Co' + 'dex'
 rg -n $publicLeak (git ls-files '*README*.md')
+python <skill-folder>\scripts\audit_readme_language_balance.py README.md README_zh.md
 ```
 
 For the final `rg` check, exit code 1 with no output means a clean pass because no forbidden macro was found.

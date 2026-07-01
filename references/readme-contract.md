@@ -13,6 +13,7 @@ Use this reference whenever creating, rewriting, splitting, or auditing README f
 - [README Content Requirements From Reproducible Research Workflows](#readme-content-requirements-from-reproducible-research-workflows)
 - [Figure And Artifact Notes](#figure-and-artifact-notes)
 - [Chinese Mirror Requirements](#chinese-mirror-requirements)
+- [Language Balance Gate](#language-balance-gate)
 - [Final Audit Checklist](#final-audit-checklist)
 
 ## Output Layout
@@ -176,6 +177,7 @@ Required qualities:
 
 - Core terms are bilingual on first mention: `结构保持内近似 (Structure-Preserving Inner Approximation, SPIA)`.
 - Do not translate away filenames, commands, or artifact paths.
+- Do not leave long English-only paragraphs or English-only table rows in `README_zh.md`; translate the explanatory content and keep only terms, abbreviations, filenames, commands, and paths in English where needed.
 - Keep all sections that exist in English unless a section is truly not applicable.
 - Preserve precise claim boundaries.
 - Include the same re-run and validation commands as the English README.
@@ -186,6 +188,22 @@ Common failure to avoid:
 - English README says manual_v1 tables/figures are visible, but Chinese README omits it.
 - English README has full validation commands, but Chinese README only has `test_altaha_core.py`.
 - English README has `Next Long-Goal Boundary`, but Chinese README has no equivalent, or the reverse.
+
+## Language Balance Gate
+
+Run the bundled audit script after generating or revising a README pair:
+
+```powershell
+python <skill-folder>\scripts\audit_readme_language_balance.py README.md README_zh.md
+```
+
+The gate is intentionally conservative. It ignores fenced code blocks, inline code, links, URLs, and HTML tags. It flags:
+
+- Chinese README table rows that are English-only and long enough to be real prose.
+- Chinese README paragraphs that are long English-only prose.
+- English README lines that contain long Chinese body text.
+
+Treat findings as review blockers, not automatic rewrite instructions. Fix only the flagged prose/table cells, and preserve correct bilingual technical terms, abbreviations, commands, filenames, and artifact paths.
 
 ## Final Audit Checklist
 
@@ -201,5 +219,6 @@ Before final response:
 8. Chinese mirrors contain the same major sections and practical commands as English pages.
 9. `git diff --check` passes.
 10. Public README hygiene check has no local absolute path, provider/vendor name, assistant-brand name, or app-specific environment leak unless explicitly in scope.
-11. No-match `rg` checks are treated correctly: exit code 1 with no output means the forbidden pattern was not found.
-12. If the user asked to push, verify branch state, commit intentionally, push, then confirm `origin/main...main = 0 0` or the relevant branch equivalent.
+11. Language-balance gate passes for each generated or edited README pair.
+12. No-match `rg` checks are treated correctly: exit code 1 with no output means the forbidden pattern was not found.
+13. If the user asked to push, verify branch state, commit intentionally, push, then confirm `origin/main...main = 0 0` or the relevant branch equivalent.

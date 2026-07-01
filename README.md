@@ -13,6 +13,7 @@ Repository documentation belongs here. Lean installed runtime copies should cont
 - [How To Use The Skill](#how-to-use-the-skill)
 - [Core Contracts](#core-contracts)
 - [Reference Index](#reference-index)
+- [Script Index](#script-index)
 - [Expected Outputs](#expected-outputs)
 - [Validation Commands](#validation-commands)
 - [Maintenance Notes](#maintenance-notes)
@@ -27,6 +28,7 @@ Use this skill when a repository README must become a durable navigation page ra
 |---|---|
 | [`SKILL.md`](SKILL.md) | Skill entry point, trigger description, required reference route, workflow, hard rules, and validation commands |
 | [`references/readme-contract.md`](references/readme-contract.md) | Normative README structure, bilingual split, link, math, evidence, figure, and final audit contract |
+| [`scripts/audit_readme_language_balance.py`](scripts/audit_readme_language_balance.py) | Lightweight post-generation language-balance gate for README pairs |
 | [`agents/openai.yaml`](agents/openai.yaml) | UI-facing skill metadata |
 | [`README.md`](README.md) | English repository navigation |
 | [`README_zh.md`](README_zh.md) | Simplified Chinese repository navigation |
@@ -49,6 +51,7 @@ Use this skill when a repository README must become a durable navigation page ra
 - Existing claims, commands, risk notes, and evidence paths must be preserved unless the user explicitly removes them.
 - GitHub-rendering hazards such as unsupported math macros must be fixed.
 - Public README files must not expose local absolute paths, provider/vendor names, assistant-brand names, or app-specific environment details unless explicitly in scope.
+- Chinese README pages may keep bilingual technical terms, filenames, commands, and artifact paths, but must not leave long English-only paragraphs or English-only table rows.
 - Subfolder README files are in scope when the requested boundary includes them.
 - Final response after a requested push must verify branch state, commit, push, and remote alignment.
 
@@ -57,6 +60,12 @@ Use this skill when a repository README must become a durable navigation page ra
 | Reference | Load When |
 |---|---|
 | [`references/readme-contract.md`](references/readme-contract.md) | Creating, rewriting, splitting, auditing, or validating README files |
+
+## Script Index
+
+| Script | Purpose |
+|---|---|
+| [`scripts/audit_readme_language_balance.py`](scripts/audit_readme_language_balance.py) | Audits `README.md` / `README_zh.md` pairs for long wrong-language prose without rewriting correct bilingual terms, filenames, commands, or paths |
 
 ## Expected Outputs
 
@@ -67,7 +76,7 @@ For each handled README scope:
 | `README.md` | English primary GitHub page with navigation, evidence links, validation commands, and claim boundaries |
 | `README_zh.md` | Complete Simplified Chinese mirror with equal substance and matching commands/links |
 | Clickable indexes | Relative links for reports, figures, tables, manifests, validation logs, and important docs |
-| Final audit evidence | `git diff --check`, README discovery commands, language switch checks, forbidden macro checks, and UTF-8 Chinese content check |
+| Final audit evidence | `git diff --check`, README discovery commands, language switch checks, forbidden macro checks, public hygiene checks, language-balance gate, and UTF-8 Chinese content check |
 
 ## Validation Commands
 
@@ -80,6 +89,7 @@ $badMath = 'operator' + 'name|' + 'The following macros' + ' are not allowed'
 rg -n $badMath (git ls-files '*README*.md')
 $publicLeak = 'C:' + '\\\\Users|\\.' + 'co' + 'dex|Cla' + 'ude|Anth' + 'ropic|Chat' + 'GPT|Open' + 'AI|Co' + 'dex'
 rg -n $publicLeak (git ls-files '*README*.md')
+python <skill-folder>/scripts/audit_readme_language_balance.py README.md README_zh.md
 ```
 
 For the final `rg` commands, exit code `1` with no output is a clean no-match result.

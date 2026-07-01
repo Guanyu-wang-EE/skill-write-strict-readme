@@ -13,6 +13,7 @@
 - [如何使用该技能](#如何使用该技能)
 - [核心契约](#核心契约)
 - [参考文件索引](#参考文件索引)
+- [脚本索引](#脚本索引)
 - [预期输出](#预期输出)
 - [验证命令](#验证命令)
 - [维护说明](#维护说明)
@@ -27,6 +28,7 @@
 |---|---|
 | [`SKILL.md`](SKILL.md) | 技能入口、触发描述、必读 reference 路由、工作流、硬规则与验证命令 |
 | [`references/readme-contract.md`](references/readme-contract.md) | README 结构、双语拆分、链接、数学、证据、图件与最终审计契约 |
+| [`scripts/audit_readme_language_balance.py`](scripts/audit_readme_language_balance.py) | README 双语对生成后的轻量语言平衡 gate |
 | [`agents/openai.yaml`](agents/openai.yaml) | 面向界面的技能元数据 |
 | [`README.md`](README.md) | 英文仓库导航 |
 | [`README_zh.md`](README_zh.md) | 简体中文仓库导航 |
@@ -49,6 +51,7 @@
 - 既有声明、命令、风险说明和证据路径必须保留，除非用户明确删除。
 - 必须修复 GitHub 渲染风险，例如不支持的数学宏。
 - 公开 README 不得暴露本机绝对路径、供应商名称、助手品牌名称或特定应用环境细节，除非这些内容本身就是仓库范围。
+- 中文 README 可以保留双语科研术语、文件名、命令和产物路径，但不得留下长段纯英文说明或纯英文表格行。
 - 当请求边界包含子目录时，子目录 README 也在处理范围内。
 - 如果用户要求 push，最终响应必须验证分支状态、提交、推送和远端一致性。
 
@@ -57,6 +60,12 @@
 | 参考文件 | 何时加载 |
 |---|---|
 | [`references/readme-contract.md`](references/readme-contract.md) | 创建、重写、拆分、审计或验证 README 文件时 |
+
+## 脚本索引
+
+| 脚本 | 作用 |
+|---|---|
+| [`scripts/audit_readme_language_balance.py`](scripts/audit_readme_language_balance.py) | 审计 `README.md` / `README_zh.md` 双语对中的长段错语种文本，不改写正确的双语术语、文件名、命令或路径 |
 
 ## 预期输出
 
@@ -67,7 +76,7 @@
 | `README.md` | 英文 GitHub 主页面，包含导航、证据链接、验证命令和声明边界 |
 | `README_zh.md` | 完整简体中文镜像，内容实质、命令和链接与英文版本对等 |
 | 可点击索引 | 报告、图件、表格、manifest、验证日志和重要文档使用相对链接 |
-| 最终审计证据 | `git diff --check`、README 发现命令、语言切换检查、禁用宏检查和中文 UTF-8 内容检查 |
+| 最终审计证据 | `git diff --check`、README 发现命令、语言切换检查、禁用宏检查、公开 hygiene 检查、语言平衡 gate 和中文 UTF-8 内容检查 |
 
 ## 验证命令
 
@@ -80,6 +89,7 @@ $badMath = 'operator' + 'name|' + 'The following macros' + ' are not allowed'
 rg -n $badMath (git ls-files '*README*.md')
 $publicLeak = 'C:' + '\\\\Users|\\.' + 'co' + 'dex|Cla' + 'ude|Anth' + 'ropic|Chat' + 'GPT|Open' + 'AI|Co' + 'dex'
 rg -n $publicLeak (git ls-files '*README*.md')
+python <skill-folder>/scripts/audit_readme_language_balance.py README.md README_zh.md
 ```
 
 最后这些 `rg` 命令如果退出码为 `1` 且没有输出，表示没有命中禁用模式，是干净结果。
