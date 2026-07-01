@@ -1,0 +1,4 @@
+interface:
+  display_name: "Strict README Writer"
+  short_description: "Generate strict bilingual GitHub READMEs"
+  default_prompt: "Use $write-strict-readme to create or revise README files with English main pages, Chinese mirrors, GitHub links, and reproducibility gates."
