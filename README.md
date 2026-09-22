@@ -27,7 +27,7 @@ Use this skill when a repository README must become a durable navigation page ra
 | Path | Role |
 |---|---|
 | [`SKILL.md`](SKILL.md) | Skill entry point, trigger description, required reference route, workflow, hard rules, and validation commands |
-| [`references/readme-contract.md`](references/readme-contract.md) | Normative README structure, bilingual split, link, math, evidence, figure, and final audit contract |
+| [`references/strict-readme-contract.md`](references/strict-readme-contract.md) | Normative README structure, bilingual split, link, math, evidence, figure, and final audit contract |
 | [`scripts/audit_readme_language_balance.py`](scripts/audit_readme_language_balance.py) | Lightweight post-generation language-balance gate for README pairs |
 | [`agents/openai.yaml`](agents/openai.yaml) | UI-facing skill metadata |
 | [`README.md`](README.md) | English repository navigation |
@@ -36,7 +36,7 @@ Use this skill when a repository README must become a durable navigation page ra
 ## How To Use The Skill
 
 1. Read [`SKILL.md`](SKILL.md).
-2. Before editing README files, load [`references/readme-contract.md`](references/readme-contract.md).
+2. Before editing README files, load [`references/strict-readme-contract.md`](references/strict-readme-contract.md).
 3. Find README files with both tracked-file and full-filesystem searches.
 4. Preserve existing evidence, commands, figures, reports, risks, missing-output notes, and cleanup notes.
 5. Produce `README.md` as the English primary page and `README_zh.md` as a complete Chinese mirror unless the user specifies a different boundary.
@@ -59,7 +59,7 @@ Use this skill when a repository README must become a durable navigation page ra
 
 | Reference | Load When |
 |---|---|
-| [`references/readme-contract.md`](references/readme-contract.md) | Creating, rewriting, splitting, auditing, or validating README files |
+| [`references/strict-readme-contract.md`](references/strict-readme-contract.md) | Creating, rewriting, splitting, auditing, or validating README files |
 
 ## Script Index
 
@@ -98,5 +98,6 @@ For the final `rg` commands, exit code `1` with no output is a clean no-match re
 
 - Keep the installed runtime copy free of `.git`, README files, and `__pycache__`.
 - Keep repository documentation in this Git mirror.
-- Update `README.md` and `README_zh.md` together when `SKILL.md` or [`references/readme-contract.md`](references/readme-contract.md) changes materially.
+- Update `README.md` and `README_zh.md` together when `SKILL.md` or [`references/strict-readme-contract.md`](references/strict-readme-contract.md) changes materially.
+- Do not name runtime references `README*`: the clean deployment intentionally removes repository README files and matching names. Treat deployment as incomplete when `SKILL.md` references a local file absent from the runtime copy; after every sync, compare the complete allowed file set and contents because a pollution-only check cannot detect missing references.
 - Before pushing, read `README_zh.md` back as UTF-8 and check that Chinese text is real text, not replacement characters.

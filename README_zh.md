@@ -27,7 +27,7 @@
 | 路径 | 作用 |
 |---|---|
 | [`SKILL.md`](SKILL.md) | 技能入口、触发描述、必读 reference 路由、工作流、硬规则与验证命令 |
-| [`references/readme-contract.md`](references/readme-contract.md) | README 结构、双语拆分、链接、数学、证据、图件与最终审计契约 |
+| [`references/strict-readme-contract.md`](references/strict-readme-contract.md) | README 结构、双语拆分、链接、数学、证据、图件与最终审计契约 |
 | [`scripts/audit_readme_language_balance.py`](scripts/audit_readme_language_balance.py) | README 双语对生成后的轻量语言平衡 gate |
 | [`agents/openai.yaml`](agents/openai.yaml) | 面向界面的技能元数据 |
 | [`README.md`](README.md) | 英文仓库导航 |
@@ -36,7 +36,7 @@
 ## 如何使用该技能
 
 1. 阅读 [`SKILL.md`](SKILL.md)。
-2. 编辑 README 文件前，加载 [`references/readme-contract.md`](references/readme-contract.md)。
+2. 编辑 README 文件前，加载 [`references/strict-readme-contract.md`](references/strict-readme-contract.md)。
 3. 同时用 tracked-file 搜索和完整文件系统搜索查找 README 文件。
 4. 保留既有证据、命令、图件、报告、风险、缺失产物说明和清理说明。
 5. 除非用户指定不同边界，将 `README.md` 写成英文主页面，将 `README_zh.md` 写成完整中文镜像。
@@ -59,7 +59,7 @@
 
 | 参考文件 | 何时加载 |
 |---|---|
-| [`references/readme-contract.md`](references/readme-contract.md) | 创建、重写、拆分、审计或验证 README 文件时 |
+| [`references/strict-readme-contract.md`](references/strict-readme-contract.md) | 创建、重写、拆分、审计或验证 README 文件时 |
 
 ## 脚本索引
 
@@ -98,5 +98,6 @@ python <skill-folder>/scripts/audit_readme_language_balance.py README.md README_
 
 - 保持安装运行副本不含 `.git`、README 文件和 `__pycache__`。
 - 仓库文档只保留在这个 Git 镜像中。
-- 当 `SKILL.md` 或 [`references/readme-contract.md`](references/readme-contract.md) 发生实质变化时，同时更新 `README.md` 与 `README_zh.md`。
+- 当 `SKILL.md` 或 [`references/strict-readme-contract.md`](references/strict-readme-contract.md) 发生实质变化时，同时更新 `README.md` 与 `README_zh.md`。
+- 运行规范不要使用 `README*` 文件名：干净部署会按规则移除仓库 README 及同名模式。`SKILL.md` 引用的本地文件若未进入运行副本，部署即不完整；每次同步后必须对比 Git 镜像与安装目录的全部允许文件及内容，因为只查污染无法发现附属规范缺失。
 - 推送前，以 UTF-8 读回 `README_zh.md`，确认中文是真实文本而不是替换字符。

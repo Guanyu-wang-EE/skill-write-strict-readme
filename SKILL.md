@@ -11,7 +11,7 @@ Use this skill to produce README files that work on GitHub without repeated corr
 
 ## Required Reference
 
-Before editing README files, load `references/readme-contract.md`. It is the normative checklist for structure, bilingual split, GitHub links, math compatibility, evidence coverage, and final validation.
+Before editing README files, load `references/strict-readme-contract.md`. It is the normative checklist for structure, bilingual split, GitHub links, math compatibility, evidence coverage, and final validation.
 
 ## Core Workflow
 
@@ -24,7 +24,7 @@ Before editing README files, load `references/readme-contract.md`. It is the nor
 5. Add GitHub-safe right-aligned language switch links to both files.
 6. Convert all important indexes and evidence tables to clickable relative Markdown links.
 7. Fix Markdown rendering hazards, especially unsupported operator-name math macros.
-8. Run the language-balance gate and final checks in `references/readme-contract.md` before saying the README work is complete.
+8. Run the language-balance gate and final checks in `references/strict-readme-contract.md` before saying the README work is complete.
 
 ## Non-Negotiables
 
